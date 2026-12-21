@@ -13,6 +13,7 @@ import {
 import { useStore } from '../store/useStore';
 import { AcquisitionStatus } from '../types';
 import { formatDateIN, formatINR } from '../utils/format';
+import { assetUrl } from '../utils/assets';
 
 const PIPELINE: AcquisitionStatus[] = [
   'Submitted',
@@ -123,7 +124,7 @@ export const SupplierPortalPage: React.FC = () => {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex items-start gap-3">
                   <img
-                    src={acq.photos[0] ?? '/images/reusable-pcb.jpg'}
+                    src={acq.photos[0] ?? assetUrl('images/reusable-pcb.jpg')}
                     alt={acq.equipmentName}
                     className="h-16 w-20 rounded border border-slate-200 object-cover"
                   />

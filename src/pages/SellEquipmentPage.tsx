@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { EquipmentCategory } from '../types';
+import { assetUrl } from '../utils/assets';
 
 export const SellEquipmentPage: React.FC = () => {
   const { currentUser, submitAcquisition } = useStore();
@@ -101,7 +102,7 @@ export const SellEquipmentPage: React.FC = () => {
     setDescription('Two clean 40 MHz function generators retired from R&D line with original BNC cables.');
     setSpecs('40 MHz sine/square/ramp, dual channel, USB interface');
     setPickupLocation('Ankleshwar GIDC Gate 3, Bharuch, Gujarat');
-    setPhotos(['/images/waveform-gen.jpg']);
+    setPhotos([assetUrl('images/waveform-gen.jpg')]);
   };
 
   const handleSubmit = (e: React.FormEvent) => {

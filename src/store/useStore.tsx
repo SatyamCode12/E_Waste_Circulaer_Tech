@@ -22,6 +22,7 @@ import {
   User,
 } from '../types';
 import { INITIAL_STATE } from '../data/seedData';
+import { assetUrl } from '../utils/assets';
 import {
   calculateRentalCharge,
   daysBetween,
@@ -903,7 +904,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         description: params.description,
         specs: params.specs,
         pickupLocation: params.pickupLocation,
-        photos: params.photos.length > 0 ? params.photos : ['/images/reusable-pcb.jpg'],
+        photos: params.photos.length > 0 ? params.photos : [assetUrl('images/reusable-pcb.jpg')],
         documents: params.documents,
         status: 'Submitted',
         createdAt: now,
@@ -1047,7 +1048,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           'Year Purchased': String(acq.yearOfPurchase),
           'Acquired From': `${acq.city}, ${acq.state}`,
         },
-        images: acq.photos.length > 0 ? acq.photos : ['/images/reusable-pcb.jpg'],
+        images: acq.photos.length > 0 ? acq.photos : [assetUrl('images/reusable-pcb.jpg')],
         conditionGrade: grade,
         certificationStatus: certStatus,
         ewasteClass:
@@ -1304,7 +1305,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           subcategory: eqPatch.subcategory || 'Testing Instruments',
           description: eqPatch.description || '',
           specs: eqPatch.specs || {},
-          images: eqPatch.images && eqPatch.images.length > 0 ? eqPatch.images : ['/images/oscilloscope.jpg'],
+          images: eqPatch.images && eqPatch.images.length > 0 ? eqPatch.images : [assetUrl('images/oscilloscope.jpg')],
           conditionGrade: eqPatch.conditionGrade || 'B',
           certificationStatus: eqPatch.certificationStatus || 'Pending Inspection',
           ewasteClass: eqPatch.ewasteClass,

@@ -1,4 +1,5 @@
 import { AppState, Testimonial } from '../types';
+import { assetUrl } from '../utils/assets';
 
 export const DEMO_USERS: AppState['users'] = [
   {

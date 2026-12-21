@@ -22,6 +22,7 @@ import { useStore } from '../store/useStore';
 import { ProductCard } from '../components/ProductCard';
 import { TESTIMONIALS } from '../data/seedData';
 import { formatINR } from '../utils/format';
+import { assetUrl } from '../utils/assets';
 
 export const HomePage: React.FC = () => {
   const { state } = useStore();
@@ -62,7 +63,7 @@ export const HomePage: React.FC = () => {
       {/* 1. HERO SECTION */}
       <section className="relative overflow-hidden bg-navy-950 text-white">
         <img
-          src="/images/hero-lab.jpg"
+          src={assetUrl('images/hero-lab.jpg')}
           alt="CircularTech electronics research lab"
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />
