@@ -167,6 +167,47 @@ interface StoreContextValue {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 
+function normalizeLegacyAssetUrl(url: string): string {
+  return url.startsWith('/images/') ? assetUrl(url) : url;
+}
+
+function normalizeStateAssetUrls(state: AppState): AppState {
+  return {
+    ...state,
+    equipment: state.equipment.map((eq) => ({
+      ...eq,
+      images: eq.images.map(normalizeLegacyAssetUrl),
+    })),
+    acquisitions: Array.isArray(state.acquisitions)
+      ? state.acquisitions.map((acq) => ({
+          ...acq,
+          photos: acq.photos.map(normalizeLegacyAssetUrl),
+        }))
+      : state.acquisitions,
+    inspections: Array.isArray(state.inspections)
+      ? state.inspections.map((ins) => ({
+          ...ins,
+          photos: ins.photos.map(normalizeLegacyAssetUrl),
+        }))
+      : state.inspections,
+    orders: Array.isArray(state.orders)
+      ? state.orders.map((ord) => ({
+          ...ord,
+          items: ord.items.map((item) => ({
+            ...item,
+            image: normalizeLegacyAssetUrl(item.image),
+          })),
+        }))
+      : state.orders,
+    rentals: Array.isArray(state.rentals)
+      ? state.rentals.map((ren) => ({
+          ...ren,
+          equipmentImage: normalizeLegacyAssetUrl(ren.equipmentImage),
+        }))
+      : state.rentals,
+  };
+}
+
 function loadInitialState(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -175,7 +216,7 @@ function loadInitialState(): AppState {
     if (!parsed || !Array.isArray(parsed.equipment) || !Array.isArray(parsed.users)) {
       return INITIAL_STATE;
     }
-    return parsed;
+    return normalizeStateAssetUrls(parsed);
   } catch {
     return INITIAL_STATE;
   }

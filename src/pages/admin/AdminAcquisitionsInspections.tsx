@@ -23,6 +23,7 @@ import {
   gradeBadgeClass,
   todayISO,
 } from '../../utils/format';
+import { assetUrl } from '../../utils/assets';
 import { InspectionReportModal } from '../../components/InspectionReportModal';
 
 export const AdminAcquisitions: React.FC<{ onGoToInspections: (acqId: string) => void }> = ({
@@ -381,7 +382,7 @@ export const AdminInspections: React.FC<{ prefillAcqId?: string }> = ({ prefillA
       inspectorName,
       inspectionDate,
       inspectionNotes,
-      photos: ['/images/oscilloscope.jpg'],
+      photos: [assetUrl('images/oscilloscope.jpg')],
       conditionGrade,
       certificationStatus,
       inspectionCost: Number(inspectionCost),
